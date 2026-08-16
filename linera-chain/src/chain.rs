@@ -144,7 +144,7 @@ pub(crate) mod metrics {
     pub static NUM_BLOCKS_EXECUTED: LazyLock<IntCounterVec> = LazyLock::new(|| {
         register_int_counter_vec(
             "num_blocks_executed",
-            "Number of blocks executed",
+            "Number of blocks executed, labeled by phase (stage, validate, or commit).",
             &["phase"],
         )
     });
@@ -152,7 +152,7 @@ pub(crate) mod metrics {
     pub static BLOCK_EXECUTION_LATENCY: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "block_execution_latency",
-            "Block execution latency",
+            "Time in microseconds to execute a block, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(50.0_f64, 10_000_000.0),
         )
@@ -162,7 +162,7 @@ pub(crate) mod metrics {
     pub static MESSAGE_EXECUTION_LATENCY: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "message_execution_latency",
-            "Message execution latency",
+            "Time in microseconds to execute one incoming message, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(0.1_f64, 50_000.0),
         )
@@ -171,7 +171,7 @@ pub(crate) mod metrics {
     pub static OPERATION_EXECUTION_LATENCY: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "operation_execution_latency",
-            "Operation execution latency",
+            "Time in microseconds to execute one operation, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(0.1_f64, 50_000.0),
         )
@@ -180,7 +180,7 @@ pub(crate) mod metrics {
     pub static WASM_FUEL_USED_PER_BLOCK: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "wasm_fuel_used_per_block",
-            "Wasm fuel used per block",
+            "Wasm execution fuel consumed per block, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(10.0, 100_000_000.0),
         )
@@ -189,7 +189,7 @@ pub(crate) mod metrics {
     pub static EVM_FUEL_USED_PER_BLOCK: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "evm_fuel_used_per_block",
-            "EVM fuel used per block",
+            "EVM execution fuel consumed per block, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(10.0, 100_000_000.0),
         )
@@ -198,7 +198,7 @@ pub(crate) mod metrics {
     pub static VM_NUM_READS_PER_BLOCK: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "vm_num_reads_per_block",
-            "VM number of reads per block",
+            "Number of storage reads performed per block, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(0.1, 100.0),
         )
@@ -207,7 +207,7 @@ pub(crate) mod metrics {
     pub static VM_BYTES_READ_PER_BLOCK: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "vm_bytes_read_per_block",
-            "VM number of bytes read per block",
+            "Number of bytes read from storage per block, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(0.1, 10_000_000.0),
         )
@@ -216,7 +216,7 @@ pub(crate) mod metrics {
     pub static VM_BYTES_WRITTEN_PER_BLOCK: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "vm_bytes_written_per_block",
-            "VM number of bytes written per block",
+            "Number of bytes written to storage per block, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(0.1, 10_000_000.0),
         )
@@ -225,7 +225,7 @@ pub(crate) mod metrics {
     pub static STATE_HASH_COMPUTATION_LATENCY: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "state_hash_computation_latency",
-            "Time to recompute the state hash, in microseconds",
+            "Time in microseconds to recompute the state hash, labeled by execution phase.",
             &["phase"],
             exponential_bucket_interval(1.0, 2_000_000.0),
         )
@@ -234,7 +234,7 @@ pub(crate) mod metrics {
     pub static NUM_OUTBOXES: LazyLock<HistogramVec> = LazyLock::new(|| {
         register_histogram_vec(
             "num_outboxes",
-            "Number of outboxes",
+            "Number of chains with a non-empty outbox, sampled whenever it changes.",
             &[],
             exponential_bucket_interval(1.0, 1_000_000.0),
         )
